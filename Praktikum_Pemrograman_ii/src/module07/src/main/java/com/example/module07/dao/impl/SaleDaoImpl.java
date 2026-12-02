@@ -36,8 +36,8 @@ public class SaleDaoImpl implements SaleDao {
                 "JOIN customers c ON s.customer_id = c.customer_id " +
                 "JOIN books b ON s.book_id = b.book_id";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query);
-             ResultSet rs = pstmt.executeQuery()) {
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
             while (rs.next()) {
                 sales.add(new Sale(
                         rs.getInt("sale_id"),

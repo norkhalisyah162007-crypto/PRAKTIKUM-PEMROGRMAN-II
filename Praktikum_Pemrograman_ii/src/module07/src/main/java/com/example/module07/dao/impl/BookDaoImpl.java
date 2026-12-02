@@ -31,8 +31,9 @@ public class BookDaoImpl implements BookDao {
         ObservableList<Book> books = FXCollections.observableArrayList();
         String query = "SELECT * FROM books";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query);
-             ResultSet rs = pstmt.executeQuery()) {
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
             while (rs.next()) {
                 books.add(new Book(
                         rs.getInt("book_id"),
